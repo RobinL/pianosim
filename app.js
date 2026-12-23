@@ -1,3 +1,4 @@
+import {keyRange,blackKey,noteName} from './keyboard.js'
 import {instrument,rate} from './engine.js'
 import {pieces,clockLabel,schedule} from './transport.js'
 import {render} from './render.js'
@@ -110,24 +111,38 @@ function pedal(){
 }
 $('pedal').onclick=()=>{latched=!latched;pedal()}
 const letters='awsedftgyhujkolp;\']'
+let keyCount=0
+try{
+  const saved=Number(localStorage.getItem('pianosim.visibleKeys'))
+  if(Number.isInteger(saved)&&saved>=13&&saved<=88)keyCount=saved
+}catch{}
+function setCount(value){
+  keyCount=Number(value)
+  try{localStorage.setItem('pianosim.visibleKeys',keyCount)}catch{}
+  keyboard()
+}
+$('preset').onchange=e=>setCount(e.target.value)
+$('keyCount').oninput=e=>setCount(e.target.value)
 function keyboard(){
-  const narrow=innerWidth<640
-  // Show both hands during the performance. On a desktop G1–E7
-  // covers the entire score, including the high cadenza.
-  const fit=octave===0 && (playback || position>0) && $('piece').value!=='original'
-  const upper=fit && $('piece').value==='overtones'
-  const whites=upper?30:fit?(narrow?15:innerWidth<1000?29:41):(narrow?10:innerWidth<1000?15:22)
-  const first=upper?36:fit?(narrow?($('piece').value==='sympathetic'?48:60):innerWidth<1000?36:31):60+12*octave-(whites===22?12:0)
-  const layout=first+'-'+whites
+  const [first,last]=keyRange(keyCount,octave,innerWidth,playback||position>0,$('piece').value)
+  const count=last-first+1
+  $('preset').value=String(keyCount)
+  if(!$('preset').value)$('preset').value='custom'
+  $('keyCount').value=count
+  $('keySpan').textContent=count+' · '+noteName(first)+'–'+noteName(last)
+  let whites=0
+  for(let k=first;k<=last;k++)if(!blackKey(k))whites++
+  $('keys').classList.toggle('compact',$('keys').clientWidth/whites<20)
+  const layout=[first,last,octave].join('-')
   if($('keys').dataset.layout===layout)return
   $('keys').dataset.layout=layout
   $('keys').replaceChildren()
   mapped.clear()
   let i=0
-  for(let k=first;i<whites;k++){
-    const black=[1,3,6,8,10].includes(k%12)
+  for(let k=first;k<=last;k++){
+    const black=blackKey(k)
     const key=document.createElement('button')
-    const name=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][k%12]+(Math.floor(k/12)-1)
+    const name=noteName(k)
     key.id='k'+k
     key.dataset.pitch=k
     key.className='key'+(black?' black':'')+(notes.has(k)?' active':'')+(silent.has(k)?' silent':'')
