@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PianoSim · Concert Grand</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="brand"><svg viewBox="0 0 32 28" width="34" fill="currentColor"><path d="M1 27V9L6 6V27ZM9 27V4L14 1V27ZM17 27V1L22 5V27ZM25 27V7L30 9V27Z"/></svg>PianoSim</div>
+  <nav>
+    <button id="midi" aria-label="Connect MIDI"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-width="2.6" stroke-linecap="round" d="M6 13h0m1.6-4h0M12 7h0m4.4 2h0m1.6 4h0M12 19v2"/></svg><span>Connect MIDI</span></button>
+    <button id="help" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><svg viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg></button>
+    <button id="full" aria-label="Toggle full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <canvas id="strings"></canvas>
+    <div class="title">
+      <div class="eyebrow"><i></i> MODELLED PIANO</div>
+      <h1>Concert Grand</h1>
+      <div class="transport">
+        <button id="demo"><svg viewBox="0 0 20 20"><path d="M5 3L17 10L5 17Z"/></svg><span>Play demo</span></button>
+        <div class="piece">
+          <select id="piece" aria-label="Choose demo piece">
+            <option value="chopin">Chopin · Nocturne Op. 9 No. 2</option>
+            <option value="original">PianoSim · Original study</option>
+            <option value="resonance">Sustain and release</option>
+            <option value="sympathetic">Sympathetic strings</option>
+            <option value="overtones">Upper partials</option>
+          </select>
+        </div>
+        <button id="save" title="Download demo as WAV" aria-label="Download demo as WAV"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button>
+      </div>
+      <div class="timeline">
+        <time id="elapsed">0:00</time>
+        <input id="seek" type="range" aria-label="Playback position" min="0" max="225" step=".1" value="0">
+        <time id="duration">3:45</time>
+        <button id="stop" aria-label="Stop and rewind" title="Stop and rewind"><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="1" fill="currentColor" stroke="none"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="console">
+    <div id="dials"></div>
+    <div class="right">
+      <div class="shift"><button id="lower" aria-label="Octave down">−</button><div>Octave <b id="octave">0</b></div><button id="higher" aria-label="Octave up">+</button></div>
+      <button id="pedal" aria-pressed="false"><i></i>Sustain <kbd>Space</kbd></button>
+    </div>
+  </section>
+  <section class="bed"><div id="keys"></div></section>
+  <footer><span id="status" role="status">Click the keys or play with your keyboard</span><button id="labels">Hide labels</button></footer>
+</main>
+<dialog>
+  <button class="close" aria-label="Close">×</button>
+  <h2>Playing the grand</h2>
+  <p>Use the letters on the keys. Hold Shift for a softer touch, or drag the Velocity dial. On the piano, play closer to the front edge for a stronger strike.</p>
+  <div><kbd>Z</kbd> <kbd>X</kbd> Shift down or up an octave</div>
+  <div><kbd>Space</kbd> Hold sustain</div>
+  <div><kbd>Q</kbd> Hold while pressing a key to lift its damper silently. Keep the key down, release Q and play an octave above it.</div>
+  <div><kbd>Esc</kbd> Stop playback and release keys</div>
+  <p>Click Sustain to latch the pedal. Connect a MIDI keyboard for the full 88-key range, velocity, sustain, sostenuto and soft pedal.</p>
+  <p class="credits">Chopin, Nocturne in E♭ major, Op. 9 No. 2. <a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1590" target="_blank" rel="noopener">Mutopia edition</a> by Renato Biolcati Rinaldi. Timing, dynamics, ornaments and pedalling adapted by PianoSim. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · <a href="music/nocturne.mid" download>Download MIDI</a></p>
+</dialog>
+<script type="module" src="app.js"></script>
+</html>

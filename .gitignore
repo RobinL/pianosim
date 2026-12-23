@@ -1,0 +1,14 @@
+.playwright-cli/
+__pycache__/
+prepare
+grand.bin.tmp
+.DS_Store
+
+/references/Pianoteq 9/
+/references/schubert/
+/references/pairs/
+/references/analysis/
+
+/sing/
+*.mp3
+*.mp4

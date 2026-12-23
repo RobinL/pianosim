@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PianoSim · Listening comparison</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="compare.css">
+<header><a href="index.html" class="brand"><svg viewBox="0 0 32 28" width="34" fill="currentColor"><path d="M1 27V9L6 6V27ZM9 27V4L14 1V27ZM17 27V1L22 5V27ZM25 27V7L30 9V27Z"/></svg>PianoSim</a><a class="compare-link" href="index.html">← Back to piano</a></header>
+<main>
+  <div class="library"><div class="eyebrow"><i></i> LISTENING COMPARISON</div>
+    <select id="track" aria-label="Choose a performance"></select></div>
+  <h1 id="title">Sonata in A major, D. 664</h1>
+  <p id="credit">Franz Schubert &nbsp; · &nbsp; Performed by Leyla Kabuli</p>
+  <section class="player">
+    <div class="choices">
+      <button id="a" aria-pressed="true"><kbd>A</kbd><span>Pianoteq<small id="preset">C. Bechstein Digital Grand</small></span></button>
+      <button id="b" aria-pressed="false"><kbd>B</kbd><span>PianoSim<small id="model">Concert Grand</small></span></button>
+      <button id="c" aria-pressed="false"><kbd>C</kbd><span>Previous<small>PianoSim</small></span></button>
+    </div>
+    <div class="wave">
+      <canvas id="peaks"></canvas>
+      <input type="range" min="0" max="154" step=".01" value="0" id="scrub" aria-label="Playback position">
+    </div>
+    <div class="controls">
+      <button id="play" disabled>Loading…</button>
+      <span class="clock"><time id="now">0:00</time> / <span id="end">2:34</span></span>
+      <label><input type="checkbox" id="match" checked> Match loudness</label>
+    </div>
+  </section>
+  <p id="info" role="status">Loading recordings…</p>
+  <details id="lab">
+    <summary>Acoustic measurements</summary>
+    <p id="loading">Loading local measurements…</p>
+    <div id="report" hidden>
+      <div class="library">
+        <select id="metric" aria-label="Plot a measurement"></select>
+        <label><input type="checkbox" id="residue"> <span id="clip"></span></label>
+      </div>
+      <p id="explain"></p>
+      <div class="trace">
+        <canvas id="curves"></canvas><div id="marker"></div>
+        <input type="range" id="pointer" min="0" max="1" step=".001" aria-label="Seek on measurement graph">
+      </div>
+      <div id="readout"></div>
+      <div id="modes"></div>
+      <p id="guide">Select a point on the graph to seek. Values use matched loudness. Each error below compares the entire excerpt with A. Smaller values indicate a closer match on that measure.</p>
+      <div id="scores"></div>
+      <p>Release level includes background sound. Pitched decay tracks how far the strongest chord tones fall from their own pre-release levels.</p>
+      <p>Median attack differences by touch are signed. Positive values mean louder partials than A.</p>
+      <div id="touch"></div>
+      <p id="method">The residual is what remains after subtracting estimated pitched components. It also contains unresolved notes and analysis artefacts. The clip uses one shared gain across all three versions. The neural score measures similarity in a sound classifier and is experimental.</p>
+    </div>
+  </details>
+  <details><summary>About the comparison</summary>
+    <p id="measurement"></p>
+    <p>B adds more sympathetic harmonics, coupling between wires on the same key and a new calibration. C is the previous tuning. Both use the same 192-mode soundboard. Hear the <a href="music/soundboard-only.wav">isolated plate</a> with its level raised, or the <a href="music/sustain-and-release.wav">full sustain study</a>. Try the end of Melody and bass for the low D, or the first three notes of the Scarlatti for the treble. Try the Schubert sonata at 0:30 for the melody above the accompaniment, or Gretchen at 0:49 for the change from loud to soft. In the <a href="index.html?piece=overtones">upper harmonics demo</a>, each phrase repeats with bass keys held silently. The <a href="music/upper-partials-difference.wav">amplified difference</a> lets you hear what changes, including feedback into the struck strings.</p>
+    <p id="official">A is the current <a href="https://www.modartt.com/bechstein">Modartt demo</a> from the Pianoteq 9 collection. <a href="https://forum.modartt.com/viewtopic.php?id=7784">Philippe Guillaume’s 2020 post</a> identifies the original demo as a direct export of C. Bechstein DG Sweet. The settings of the current file are unconfirmed.</p>
+    <p id="dry" hidden>First 90 seconds of the Pianoteq 8 NY Steinway D Classical dry renders from <a href="https://zenodo.org/records/15659089">Hanwen Zhang’s study</a>. PianoSim uses the corresponding <a href="https://magenta.tensorflow.org/datasets/maestro">MAESTRO v3 MIDI</a> with room reverb off.</p>
+    <p id="bench" hidden>Short passages from <a href="https://huggingface.co/datasets/gclef-cmu/pianobench">PianoBench, G-CLef at CMU</a>. A uses NY Steinway D Classical Recording. B uses the same transcribed MIDI with PianoSim’s default room. Titles describe what to listen for.</p>
+    <p id="license" hidden>Research excerpts and their MIDI renders are for local comparison under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+    <p><a id="midiFile" download>Original MIDI</a> · <a id="refFile" download>Download A</a> · <a id="simFile" download>Download B</a><span id="prevLink"> · <a id="prevFile" download>Download C</a></span></p>
+  </details>
+</main>
+<script type="module" src="compare.js"></script>
+</html>
